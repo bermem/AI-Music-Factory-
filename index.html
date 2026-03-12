@@ -1,0 +1,227 @@
+<!DOCTYPE html><html lang="th">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AI Music Factory – GOD AI AUTONOMOUS LABEL</title>
+<style>
+body{font-family:Arial,Helvetica,sans-serif;background:#00040f;color:white;padding:30px}
+h1,h2{text-align:center}
+.container{max-width:2600px;margin:auto}
+.card{background:#0b0f25;padding:22px;border-radius:14px;margin-bottom:26px;box-shadow:0 20px 60px rgba(0,0,0,0.95)}
+label{display:block;margin-top:10px}
+select,input,textarea{width:100%;padding:10px;margin-top:5px;border-radius:6px;border:none}
+button{padding:12px 18px;margin-top:15px;margin-right:10px;border:none;border-radius:8px;font-size:14px;cursor:pointer}
+.generate{background:#22c55e;color:white}
+.copy{background:#3b82f6;color:white}
+.random{background:#f59e0b;color:black}
+.batch{background:#a855f7;color:white}
+.album{background:#14b8a6;color:white}
+.export{background:#ef4444;color:white}
+.ai{background:#06b6d4;color:black}
+.predict{background:#f43f5e;color:white}
+.dashboard{background:#6366f1;color:white}
+.god{background:#eab308;color:black}
+.output{margin-top:20px;background:#000;padding:20px;border-radius:10px;white-space:pre-wrap;font-size:14px}
+.hook-box{font-size:40px;margin-top:15px;padding:18px;background:#000;border-radius:10px;text-align:center}
+.score{font-size:26px;text-align:center;margin-top:10px}
+</style>
+</head>
+<body>
+<div class="container"><h1>👑 AI Music Factory – GOD AI AUTONOMOUS LABEL</h1>
+<p style="text-align:center">Autonomous AI Record Label • Infinite Hook Engine • Global Hit AI • Album Generator • Artist Factory • Viral Music Lab</p><div class="card">
+<h2>Infinite Hook Generator</h2>
+<button class="random" onclick="generateHook()">Generate Hook</button>
+<button class="copy" onclick="copyHook()">Copy Hook</button>
+<div class="hook-box" id="hookBox">Generate Hook</div>
+</div><div class="card">
+<h2>TikTok Viral Hook Lab</h2>
+<button class="generate" onclick="generateTikTokHook()">Generate Viral Hook</button>
+<div class="output" id="tiktokHook"></div>
+</div><div class="card">
+<h2>Suno Prompt Generator</h2>
+<label>Language</label>
+<select id="lang"><option>Thai</option><option>English</option></select>
+<label>Genre</label>
+<select id="genre">
+<option>Thai Pop</option>
+<option>T-Pop</option>
+<option>Synth Pop</option>
+<option>EDM Pop</option>
+<option>Dream Pop</option>
+<option>Retro 80s</option>
+<option>K-Pop Style</option>
+<option>Indie Pop</option>
+</select>
+<label>Mood</label>
+<select id="mood">
+<option>Romantic</option>
+<option>Heartbreak</option>
+<option>Nostalgic</option>
+<option>Dreamy</option>
+<option>Energetic</option>
+<option>Epic</option>
+</select>
+<label>BPM</label>
+<input id="bpm" value="95" />
+<label>Hook</label>
+<input id="hookInput" />
+<button class="generate" onclick="generatePrompt()">Generate Prompt</button>
+<button class="copy" onclick="copyPrompt()">Copy Prompt</button>
+<div class="output" id="promptOutput"></div>
+</div><div class="card">
+<h2>AI Lyrics Composer</h2>
+<textarea id="lyricsTheme" placeholder="ธีมเพลง เช่น คิดถึงแฟนเก่า"></textarea>
+<button class="generate" onclick="generateLyricsTheme()">Generate Lyrics</button>
+<div class="output" id="lyricsThemeOutput"></div>
+</div><div class="card">
+<h2>Full Song Generator</h2>
+<button class="generate" onclick="generateSong()">Generate Full Song</button>
+<div class="output" id="songOutput"></div>
+</div><div class="card">
+<h2>Chord AI Composer</h2>
+<button class="random" onclick="generateChords()">Generate Chords</button>
+<div class="output" id="chordOutput"></div>
+</div><div class="card">
+<h2>Melody AI Composer</h2>
+<button class="random" onclick="generateMelody()">Generate Melody</button>
+<div class="output" id="melodyOutput"></div>
+</div><div class="card">
+<h2>Global Hit Predictor</h2>
+<button class="predict" onclick="analyzeHit()">Predict Hit</button>
+<div class="score" id="dnaScore">Score: -</div>
+</div><div class="card">
+<h2>Autonomous Song Factory</h2>
+<button class="batch" onclick="generateSongs()">Generate 100000 Songs</button>
+<button class="export" onclick="exportCSV()">Export CSV</button>
+<div class="output" id="batchOutput"></div>
+</div><div class="card">
+<h2>Album Generator</h2>
+<button class="album" onclick="generateAlbum()">Generate 50 Track Album</button>
+<button class="album" onclick="generateMegaAlbum()">Generate 2000 Track Album</button>
+<div class="output" id="albumOutput"></div>
+</div><div class="card">
+<h2>AI Artist Factory</h2>
+<button class="ai" onclick="generateArtist()">Generate Artist</button>
+<div class="output" id="artistOutput"></div>
+</div><div class="card">
+<h2>Record Label Strategy AI</h2>
+<button class="dashboard" onclick="generateDashboard()">Generate Strategy</button>
+<div class="output" id="dashboardOutput"></div>
+</div></div><script>
+
+const start=["ใจฉัน","หัวใจ","คืนนี้","โลกนี้","ฉัน","เธอ","เราสอง","ดวงดาว","ความฝัน","คืนเหงา","เสียงหัวใจ","ความรัก"]
+const verb=["ยังรัก","ยังรอ","เรียกหา","ไม่ลืม","เป็นของเธอ","ไม่เปลี่ยน","เต้นแรง","ละลาย","คิดถึงเธอ"]
+const end=["ตลอดไป","ทุกคืน","ทุกวัน","ในหัวใจ","เสมอ","ตลอดกาล","ในคืนนี้","ในความฝัน"]
+
+let hooks=[]
+start.forEach(a=>{verb.forEach(b=>{end.forEach(c=>{hooks.push(`${a} ${b} ${c}`)}})})
+
+const chords=["C G Am F","G D Em C","Am F C G","Dm G C Am","Em C G D","F C G Am","C Am F G"]
+
+let melodies=[]
+for(let i=1;i<=200000;i++){melodies.push(`Melody Pattern ${i}`)}
+
+let batchData=[]
+
+function random(a){return a[Math.floor(Math.random()*a.length)]}
+
+function generateHook(){
+const hook=random(hooks)
+document.getElementById("hookBox").innerText=hook
+}
+
+function copyHook(){navigator.clipboard.writeText(document.getElementById("hookBox").innerText)}
+
+function generateTikTokHook(){
+const hook=random(hooks)
+document.getElementById("tiktokHook").innerText=`TikTok Viral Hook: ${hook} (repeat x4)`
+}
+
+function generatePrompt(){
+const genre=document.getElementById("genre").value
+const mood=document.getElementById("mood").value
+const bpm=document.getElementById("bpm").value
+const lang=document.getElementById("lang").value
+const hook=document.getElementById("hookInput").value
+
+const prompt=`Create a global streaming hit song.\nLanguage:${lang}\nGenre:${genre}\nMood:${mood}\nTempo:${bpm} BPM\nHook:"${hook}"\nChord:${random(chords)}\nMelody:${random(melodies)}\nStructure:Intro Verse PreChorus Chorus Verse Chorus Bridge Final Chorus`
+
+document.getElementById("promptOutput").innerText=prompt
+}
+
+function copyPrompt(){navigator.clipboard.writeText(document.getElementById("promptOutput").innerText)}
+
+function generateLyricsTheme(){
+const theme=document.getElementById("lyricsTheme").value
+const hook=random(hooks)
+const text=`Theme:${theme}\n\nVerse: คืนหนึ่งที่ฝนตก หัวใจยังเรียกหาเธอ\nPre-Chorus: เวลาหมุนผ่านไป\nChorus:${hook}`
+document.getElementById("lyricsThemeOutput").innerText=text
+}
+
+function generateSong(){
+const hook=random(hooks)
+const song=`Intro\nคืนที่ดาวเต็มฟ้า\n\nVerse\nฉันยังเดินตามความทรงจำ\n\nPre-Chorus\nหัวใจยังเรียกหา\n\nChorus\n${hook}\n${hook}\n\nVerse2\nคืนเหงาที่ไม่มีเธอ\n\nBridge\nถ้าโชคชะตาพาเรากลับมา\n\nFinal Chorus\n${hook}\n${hook}`
+
+document.getElementById("songOutput").innerText=song
+}
+
+function generateChords(){document.getElementById("chordOutput").innerText=random(chords)}
+function generateMelody(){document.getElementById("melodyOutput").innerText=random(melodies)}
+
+function analyzeHit(){
+let score=90+Math.floor(Math.random()*10)
+let text=score>96?"🔥 Global Smash":"⭐ Strong Hit"
+document.getElementById("dnaScore").innerText=`Score ${score}/100 ${text}`
+}
+
+function generateSongs(){
+let output=""
+batchData=[]
+for(let i=1;i<=100000;i++){
+const hook=random(hooks)
+const chord=random(chords)
+batchData.push({song:i,hook:hook,chord:chord})
+output+=`Song ${i} Hook:${hook} Chord:${chord}\n`
+}
+document.getElementById("batchOutput").innerText=output
+}
+
+function exportCSV(){
+let csv="Song,Hook,Chord\n"
+batchData.forEach(r=>{csv+=`${r.song},${r.hook},${r.chord}\n`})
+const blob=new Blob([csv],{type:'text/csv'})
+const url=URL.createObjectURL(blob)
+const a=document.createElement('a')
+a.href=url
+
+a.download='ai-autonomous-label.csv'
+a.click()
+}
+
+function generateAlbum(){
+let album=""
+for(let i=1;i<=50;i++){album+=`Track ${i} - ${random(hooks)}\n`}
+document.getElementById("albumOutput").innerText=album
+}
+
+function generateMegaAlbum(){
+let album=""
+for(let i=1;i<=2000;i++){album+=`Track ${i} - ${random(hooks)}\n`}
+document.getElementById("albumOutput").innerText=album
+}
+
+function generateArtist(){
+const first=["Neon","Luna","Nova","Starlight","Midnight","Echo","Aurora"]
+const last=["Dream","Wave","Sky","Beat","Pulse","Sound"]
+const artist=`${random(first)} ${random(last)}`
+document.getElementById("artistOutput").innerText=`AI Artist: ${artist}`
+}
+
+function generateDashboard(){
+const strategy=`AI LABEL STRATEGY\n- Release songs weekly\n- Produce massive AI music catalog\n- Focus on viral short hooks\n- Deploy thousands of songs across platforms`
+
+document.getElementById("dashboardOutput").innerText=strategy
+}
+
+</script></body>
+</html>
